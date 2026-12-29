@@ -6,12 +6,13 @@ import pymupdf
 BASE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 import compile_tongjian as C
+import add_judu
 
 def han(s):
     return sum(1 for c in s if "\u4e00" <= c <= "\u9fff")
 
 # 1) 底本解析
-src = pathlib.Path(C.SRC).read_text(encoding="utf-8").replace("巻", "卷")
+src = pathlib.Path(add_judu.OUT).read_text(encoding="utf-8").replace("巻", "卷")
 vols = C.parse_volumes(src)
 print("底本卷数:", len(vols), "卷号:", sorted(vols.keys())[:5], "...", sorted(vols.keys())[-5:])
 base_han = sum(han(p) for paras in vols.values() for p in paras)
@@ -65,7 +66,10 @@ for i, r in enumerate(regen, 1):
     print("  tex_%d 与生成脚本重生成一致: %s" % (i, same))
 
 # 4) PDF 核查
-d = pymupdf.open(str(BASE / "通鉴纪事本末.pdf"))
+cands = [p for p in (BASE / "通鉴纪事本末.pdf", BASE / "通鉴纪事本末_句读新版.pdf") if p.exists()]
+pdf_path = max(cands, key=lambda p: p.stat().st_mtime)
+print("验收 PDF:", pdf_path.name)
+d = pymupdf.open(str(pdf_path))
 print("\n正文 PDF: %d 页, 尺寸 %.0fx%.0f, rotation=%d" % (len(d), d[0].rect.width, d[0].rect.height, d[0].rotation))
 blanks = [i+1 for i in range(len(d)) if not d[i].get_text().strip()]
 print("空白页:", blanks if blanks else "零")

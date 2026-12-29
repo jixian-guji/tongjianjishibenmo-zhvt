@@ -20,15 +20,16 @@
 成品/       正文 PDF + 封面总目录 PDF + 预览图
 源码/       三册 LaTeX 源文件 + 封面总目录 tex + 钤印图
 模板/       zhvt-classic.cls（已修章题重复）+ yshs.png（书口朱印）
-生成脚本/   compile_tongjian.py（底本解析→分册编译→合并）+ verify_tongjian.py（三层守恒验收）
+生成脚本/   add_judu.py（句读移植）+ compile_tongjian.py（底本解析→分册编译→合并）+ verify_tongjian.py（三层守恒验收）
 ```
 
 ## 底本与整理
 
 - 底本取自 vRain 抓取的《通鉴纪事本末》原文（42 卷，清乾隆四十六年《四库全书》本，卷首御制题辞与提要跳过）。
 - 底本含 197 种 OCR 私有区造字（约 3,200 处），GenRyuMin2TW 字体无对应字形，统一转 □ 消除缺字框；组合附加符一并清除。
-- 标点改为传统圆圈句读：`。：！？` → 圆圈（悬挂，`\ju`），`，；` → 顿点（悬挂，`\dou`），现代引号/书名号/括号删去。
-- 三册封面分别标「通鉴纪事本末　冊一 / 冊二 / 冊三」，书口章题随卷次同步。
+- **全文句读**：四库底本为白文无标点，以带现代标点的《资治通鉴》作对齐源，按汉字序列唯一锚点逐段移植标点（约 78.5% 汉字精确对齐），其余异文区以文言句末虚词规则保守补句圈；合计植入约 25.7 万处句读。
+- 标点统一归并为传统句读：`。：！？` → 句圈（悬挂，`\ju`），`，；、` → 读点（悬挂，`\dou`），引号/书名号/括号删去。
+- 每册版次顺序为「封面 → 目录 → 正文」；封面总目录册亦为封面在前、总目在后。三册封面分别标「通鉴纪事本末　冊一 / 冊二 / 冊三」，书口章题随卷次同步。
 
 ## 版式与验收
 
@@ -41,7 +42,7 @@
 "C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe" 生成脚本/compile_tongjian.py
 ```
 
-需本机安装 XeLaTeX、`zhvt-classic.cls`（随本仓库 `模板/` 提供）、GenRyuMin2TW 字体及 Python 依赖 `pymupdf`、`pypdf`；底本 `C:/git/core-books/杂史/通鉴纪事本末.txt` 不入库（版权口径），换机重编需自备底本放入该路径。
+需本机安装 XeLaTeX、`zhvt-classic.cls`（随本仓库 `模板/` 提供）、GenRyuMin2TW 字体及 Python 依赖 `pymupdf`、`pypdf`；底本 `C:/git/core-books/杂史/通鉴纪事本末.txt` 与句读对齐源 `C:/git/daizhigev20/史藏/编年/资治通鉴.txt` 均不入库（版权口径），换机重编需自备并放入对应路径；若已有句读底本 `通鉴纪事本末_句读.txt`，可直接跳过 `add_judu.py`。
 
 ## 底本与版权
 

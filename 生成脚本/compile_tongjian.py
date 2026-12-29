@@ -222,17 +222,17 @@ HEADER_TEMPLATE = r"""\documentclass{zhvt-classic}
 \__zhvt_set_shukou_content:
 \ExplSyntaxOff
 
-% ===== 目录 =====
-\gridall
-__TOC__
-
 % ===== 封面 =====
-\clearpage
 \ExplSyntaxOn
 \tl_set:Nn \l__zhvt_chapter_title_tl { __FIRST_VOL__ }
 \tl_set:Nn \l__zhvt_title_display_tl { __DISPLAY__ }
 \ExplSyntaxOff
 \maketitle
+
+% ===== 目录 =====
+\gridall
+__TOC__
+\clearpage
 """
 
 def build_tex(vols, split_size=None, book_name=BOOK_NAME):
@@ -323,9 +323,15 @@ def merge_pdfs(parts_list, book_name=BOOK_NAME):
         for page in reader.pages:
             writer.add_page(page)
 
-    with open(output, "wb") as f:
-        writer.write(f)
-    print("  合并: %s (%d pages, %d bytes)" % (book_name, total_pages, os.path.getsize(output)))
+    try:
+        with open(output, "wb") as f:
+            writer.write(f)
+    except PermissionError:
+        output = os.path.join(OUTDIR, "%s_句读新版.pdf" % book_name)
+        with open(output, "wb") as f:
+            writer.write(f)
+        print("  ⚠ 原 PDF 被占用，已改写入: %s" % os.path.basename(output))
+    print("  合并: %s (%d pages, %d bytes)" % (os.path.basename(output), total_pages, os.path.getsize(output)))
 
 def make_cover(vols, book_name=BOOK_NAME):
     """生成封面+总目录PDF"""
@@ -367,7 +373,10 @@ def make_cover(vols, book_name=BOOK_NAME):
 
 def main():
     print("=== 通鉴纪事本末 ===", flush=True)
-    text = open(SRC, encoding="utf-8").read()
+    # 先以带标点《资治通鉴》对齐移植句读，规则兜底，生成句读底本
+    import add_judu
+    add_judu.main()
+    text = open(add_judu.OUT, encoding="utf-8").read()
 
     # 统一 巻→卷
     text = text.replace("巻", "卷")

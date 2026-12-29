@@ -833,11 +833,6 @@
     \IfBooleanF { #1 }
       {
         \refstepcounter { chapter }
-        \tl_if_blank:nTF { #2 } { }
-          {
-            \tl_put_right:Nn \l__zhvt_chapter_title_tl
-              { 第\zhnum { chapter } }
-          }
       }
     \tl_set:Nn \l_tmpb_tl {%
         \par \hspace { \int_use:N \l__zhvt_chapter_indent_int em}

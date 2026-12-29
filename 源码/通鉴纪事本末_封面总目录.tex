@@ -62,6 +62,13 @@
 \__zhvt_set_shukou_content:
 \ExplSyntaxOff
 
+% ===== 封面 =====
+\ExplSyntaxOn
+\tl_set:Nn \l__zhvt_chapter_title_tl { 卷第一 }
+\tl_set:Nn \l__zhvt_title_display_tl { 通鉴纪事本末　全書 }
+\ExplSyntaxOff
+\maketitle
+
 % ===== 目录 =====
 \gridall
 \par\hspace{3.5em}通鉴纪事本末　凡四十二卷
@@ -108,13 +115,6 @@
 \par\hspace{3.5em}卷第四十一
 \par\hspace{3.5em}卷第四十二
 \par\hspace{3.5em}凡四十二卷　卷一至卷四十二
-
-% ===== 封面 =====
 \clearpage
-\ExplSyntaxOn
-\tl_set:Nn \l__zhvt_chapter_title_tl { 卷第一 }
-\tl_set:Nn \l__zhvt_title_display_tl { 通鉴纪事本末　全書 }
-\ExplSyntaxOff
-\maketitle
 
 \end{document}
